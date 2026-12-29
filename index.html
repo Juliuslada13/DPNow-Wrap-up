@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1B33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DPNow Wrapped">
 <title>DPNow Wrapped 2026</title>
 <meta name="claude:search" content="Spotify Wrapped style story for partners of Digital Procurement Now: eleven tap-through cards with bold colour gradients, big animated numbers and progress bars. Covers team growth, customers, go-lives, top projects, new accelerators, investments and 2027 plans, ending with a call to work with DPNow.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap">
@@ -14,8 +19,9 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:fle
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #bg{position:fixed;inset:-10%;filter:blur(70px) saturate(1.2);opacity:.55;transition:background 1s}
 #card{position:relative;height:min(94vh,920px);aspect-ratio:9/16;border-radius:26px;overflow:hidden;container-type:size;user-select:none;box-shadow:0 30px 90px #0008;cursor:pointer}
-@media(max-width:520px){#card{height:100dvh;width:100vw;aspect-ratio:auto;border-radius:0}}
-.sl{position:absolute;inset:0;padding:18cqw 7cqw 9cqw;display:flex;flex-direction:column;justify-content:center;gap:3.2cqw;opacity:0;visibility:hidden;transition:opacity .45s;overflow:hidden}
+@media(max-width:520px){#card{position:fixed;inset:0;height:auto;width:auto;aspect-ratio:auto;border-radius:0;box-shadow:none}}
+html{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+.sl{position:absolute;inset:0;padding:calc(18cqw + env(safe-area-inset-top,0px)) 7cqw calc(9cqw + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:3.2cqw;opacity:0;visibility:hidden;transition:opacity .45s;overflow:hidden}
 .sl.on{opacity:1;visibility:visible}
 .sl.dark{color:#0B1B33}
 .k{font-size:3.1cqw;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
@@ -52,14 +58,14 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:fle
 .on .pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d,0)*110ms + 150ms)}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .cta{display:inline-block;background:#0B1B33;color:#fff;font-weight:800;font-size:4cqw;padding:3cqw 6cqw;border-radius:99px;text-decoration:none;margin-top:1cqw}
-#top{position:absolute;top:0;left:0;right:0;z-index:5;padding:3cqw 4cqw 0;pointer-events:none}
+#top{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(3cqw + env(safe-area-inset-top,0px)) 4cqw 0;pointer-events:none}
 #bars{display:flex;gap:1.1cqw}
 #bars span{flex:1;height:.9cqw;min-height:3px;background:#ffffff4d;border-radius:3px;overflow:hidden}
 #bars span i{display:block;height:100%;width:0;background:#fff}
 #brand{display:flex;justify-content:space-between;align-items:center;margin-top:3cqw;font-size:3.2cqw;font-weight:800;letter-spacing:-.01em}
 #brand em{font-style:normal;opacity:.7;font-weight:600}
-#pp{pointer-events:auto;background:#0003;border:0;color:#fff;width:7cqw;height:7cqw;border-radius:50%;font-size:3cqw;cursor:pointer}
-.dk #top{color:#0B1B33}.dk #bars span{background:#0B1B3333}.dk #bars span i{background:#0B1B33}.dk #pp{background:#0B1B3320;color:#0B1B33}
+#fs,#pp{pointer-events:auto;background:#0003;border:0;color:#fff;width:7cqw;height:7cqw;border-radius:50%;font-size:3cqw;cursor:pointer}
+.dk #top{color:#0B1B33}.dk #bars span{background:#0B1B3333}.dk #bars span i{background:#0B1B33}.dk #pp,.dk #fs{background:#0B1B3320;color:#0B1B33}
 #hint{position:absolute;bottom:3cqw;left:0;right:0;text-align:center;font-size:2.8cqw;opacity:.6;pointer-events:none;z-index:4}
 .ph{width:100%;border-radius:4cqw;overflow:hidden;position:relative;flex:none;box-shadow:0 2cqw 6cqw #0004}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -97,7 +103,7 @@ body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;display:fle
 <body>
 <div id="bg"></div>
 <div id="card">
-  <div id="top"><div id="bars"></div><div id="brand"><span>Digital Procurement Now <em>· Wrapped 2026</em></span><button id="pp" aria-label="Pause">II</button></div></div>
+  <div id="top"><div id="bars"></div><div id="brand"><span>Digital Procurement Now <em>· Wrapped 2026</em></span><span style="display:flex;gap:2cqw"><button id="fs" hidden aria-label="Full screen">&#x26F6;</button><button id="pp" aria-label="Pause">II</button></span></div></div>
   <div id="slides"></div>
   <div id="hint">Tap right or left to move · hold to pause</div>
 </div>
@@ -169,12 +175,12 @@ const S = [
 
  ['linear-gradient(160deg,#FF8C42,#E63946)',0,
   T('k','We keep investing')+T('t s','Putting our money where our team is.')+
-  tiles([['GoTech World, Bucharest','Our own stand, and 15 guest passes for partners.'],['Thursday Procurement Club','Monthly leaders dinner, starting 2027.'],['Team training week','A full week of workshops, Nov 2026.'],['DPflow','Built in-house with our own AI engineer.']],2)+
+  tiles([['New AI engineers on board','We hired AI engineers to bring procurement agents live with our customers.'],['GoTech World, Bucharest','Our own stand, and 15 guest passes for partners.'],['Team training week','A full week of workshops, Nov 2026.'],['DPflow','Built in-house by our AI engineers.']],2)+
   pf('gotech',42,'GoTech World, Bucharest','50% 30%'),0],
 
  ['linear-gradient(160deg,#3EE6B0,#B8F7E0)',1,
   T('k','Next up: 2027')+T('t s','We hope to make 2027 even more impactful. With you.')+
-  `<div class="grid" style="gap:1.6cqw">${[['April','DuPont: CLM go-live planned'],['April','Hayco: go-live, second half of the month'],['August','LEM: final go-live across 13 countries'],['2027','Thursday Procurement Club launches']].map((r,i)=>`<div class="tile ln a" style="--d:${2+i}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`+
+  `<div class="grid" style="gap:1.6cqw">${[['April','DuPont: CLM go-live planned'],['April','Hayco: go-live, second half of the month'],['August','LEM: final go-live across 13 countries'],['2027','Procurement agents go live with our customers']].map((r,i)=>`<div class="tile ln a" style="--d:${2+i}"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`+
   T('t s','Make us your first call.',6)+
   `<div class="dpl corner a" style="--d:7">${lgi('dpnow','Digital Procurement Now')}</div>`]
 ];
@@ -197,6 +203,8 @@ function go(i){
   BR.forEach((b,k)=>b.style.width=k<i?'100%':'0');
   card.classList.toggle('dk',!!S[i][1]);
   document.getElementById('bg').style.background=S[i][0];
+  try{document.documentElement.style.background=(S[i][0].match(/#[0-9a-f]{6}/i)||['#0B1B33'])[0]}catch(e){}
+  try{document.querySelector('meta[name=theme-color]').content=(S[i][0].match(/#[0-9a-f]{6}/i)||['#0B1B33'])[0]}catch(e){}
   SL[i].querySelectorAll('[data-to]').forEach(count);
   document.getElementById('hint').style.opacity=i===0?.6:0;
   try{history.replaceState(null,'','#'+(i+1))}catch(e){}
@@ -218,6 +226,8 @@ card.addEventListener('click',e=>{
 });
 $('#pp').onclick=e=>{e.stopPropagation();paused=!paused;e.target.textContent=paused?'▶':'II'};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+const FS=document.getElementById('fs');
+if(document.fullscreenEnabled&&FS){FS.hidden=false;FS.onclick=e=>{e.stopPropagation();try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(x){}}}
 go(Math.max(0,(+location.hash.slice(1)||1)-1));
 requestAnimationFrame(ts=>{lastTs=ts;tick(ts)});
 </script>
